@@ -105,5 +105,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9be5fe11c247c8d4d949323a90d757e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionUI
-  fadeSpeed: 0.2
+  fadeSpeed: 0.05
   animationDuration: 3

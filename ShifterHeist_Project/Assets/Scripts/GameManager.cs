@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public bool keycardGet = false, serverPuzzleSolved = false;
-    public GameObject firstDoor, seconddoor, managerdoor, screen, player;
+    public bool keycardGet = false, serverPuzzleSolved = false, papersget = false, printedpapers = false, papersOnTable=false;
+    public GameObject firstDoor, seconddoor, managerdoor, screen, player, managerCEO, finalDoor;
     public GameObject[] servers; 
     public int serverorder = 0;
     public int[] theOrder;
@@ -26,12 +26,37 @@ public class GameManager : MonoBehaviour
         {
             managerdoor.GetComponent<BoxCollider2D>().isTrigger = true;
         }
+        else
+        {
+            managerdoor.GetComponent<BoxCollider2D>().isTrigger = false;
+        }
+        if (player.GetComponent<PlayerController>().isCEOHuman)
+        {
+            finalDoor.GetComponent<BoxCollider2D>().isTrigger = true;
+        }
+        else
+        {
+            finalDoor.GetComponent<BoxCollider2D>().isTrigger = false;
+        }
+        if(papersOnTable == true)
+        {
+            managerCEO.GetComponent<CEOmanagerNPC>().completedTask=true;
+        }
     }
     public void ActivateProgressPoint(GameObject gObject)
     {
         if(gObject.GetComponent<Usable>().inCodeTag == "KeyCard")
         {
             keycardGet = true;
+        }
+        if(gObject.GetComponent<Usable>().inCodeTag == "Papers")
+        {
+            papersget = true;
+        }
+        if(gObject.GetComponent<Usable>().inCodeTag == "Printer"&&papersget)
+        {
+            papersget = false;
+            printedpapers = true;
         }
     }
     public void ServerActivated(GameObject serv)

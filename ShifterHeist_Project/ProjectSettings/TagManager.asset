@@ -15,6 +15,7 @@ TagManager:
   - Door
   - DarkSpot
   - Server
+  - SpeechBubble
   layers:
   - Default
   - TransparentFX

@@ -4,7 +4,7 @@ using UnityEngine.AI;
 public class PathFindPlayer : MonoBehaviour
 {
     private NavMeshAgent navAgent;
-    public GameObject target;
+    public Vector3 target;
     private AgentReaction agRe;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -13,7 +13,7 @@ public class PathFindPlayer : MonoBehaviour
         navAgent.updateRotation = false;
         navAgent.updateUpAxis = false;
         agRe = GetComponent<AgentReaction>();
-        target = GameObject.Find("Player");
+        target = GameObject.Find("Player").transform.position;
     }
 
     // Update is called once per frame
@@ -22,7 +22,7 @@ public class PathFindPlayer : MonoBehaviour
 
         if (agRe.runtowardsShifter&&!GetComponent<Human_Reaction>().noticedShifter&&GameObject.Find("Player").GetComponent<PlayerController>().alive&&!GameObject.Find("Player").GetComponent<PlayerController>().safe)
         {
-            navAgent.SetDestination(target.transform.position);
+            navAgent.SetDestination(target);
         }
         else if(agRe.runtowardsShifter)
         {

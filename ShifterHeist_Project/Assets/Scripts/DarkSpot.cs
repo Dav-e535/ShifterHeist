@@ -20,7 +20,7 @@ public class DarkSpot : MonoBehaviour
     {
         fadingout = true;
         yield return new WaitForSeconds(0.01f);
-        while (spriteRenderer.color.a !=0&&!fadingin)
+        while (spriteRenderer.color.a >0&&!fadingin)
         {
             Color newColor = spriteRenderer.color;
             newColor.a -= fadeSpeed;
@@ -33,7 +33,7 @@ public class DarkSpot : MonoBehaviour
     {
         fadingin = true;
         yield return new WaitForSeconds(0.01f);
-        while (spriteRenderer.color.a !=1&&!fadingout)
+        while (spriteRenderer.color.a <1&&!fadingout)
         {
             Color newColor = spriteRenderer.color;
             newColor.a += fadeSpeed;

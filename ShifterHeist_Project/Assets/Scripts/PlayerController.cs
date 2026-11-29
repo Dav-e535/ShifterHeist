@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
     public string shiftedTag = "Shifter";
     public float shiftNumber = 0;
     public bool alive = true, canUse = false, safe;
-    public bool canTurnBack = true, canTurnOnServer = false, isAgentHuman;
+    public bool canTurnBack = true, canTurnOnServer = false, isAgentHuman, isCEOHuman;
     public Animator animator;
     public InputAction attack, restart, use;
     public float atkcooldown = 1f, ShiftCoolDown;
@@ -29,6 +29,7 @@ public class PlayerController : MonoBehaviour
     private bool isVenting= false;
     private Coroutine maxShiftCoroutine;
     private Coroutine shiftCooldownCoroutine;
+    
     void Start()
     {
         moveAction.Enable();
@@ -94,11 +95,21 @@ public class PlayerController : MonoBehaviour
         }
         if (canUse && use.triggered&&usableObject!=null)
         {
-            usableObject.GetComponent<Usable>().UseTriggered();
+            if(usableObject.name == "CountertopPapers"&&canPutPapers&&GameObject.Find("GameManager").GetComponent<GameManager>().printedpapers)
+            {
+                usableObject.GetComponent<Papers>().PutPaperaOnTable();
+                canPutPapers = false;
+            }
+            else if(usableObject.name != "CountertopPapers")
+            {
+                usableObject.GetComponent<Usable>().UseTriggered();
+            }
+            
         }
 
     }
     public GameObject usableObject;
+    public bool canPutPapers = true;
     public void ShiftOptionUI(GameObject shiftOption)
     {
         Instantiate(shiftOptionUI, shiftOption.transform.position, shiftOptionUI.transform.rotation,shiftOption.transform);
@@ -155,10 +166,35 @@ public class PlayerController : MonoBehaviour
                 maxShiftCoroutine = null;
             }
         }
-        //TO DO: CHECK IF THIS ACTUALLY WORKS WITHOUT USING THE OTHER CONDITIONS
-        playerSprite.sprite = shiftList[index].GetComponent<ShiftOption>().originalSprite;
-        shiftedTag = shiftList[index].tag;
-        shiftNumber = index;
+            if (shiftList[index].GetComponent<AgentReaction>() != null)
+            {
+                isAgentHuman = true;
+            }
+            else
+            {
+                isAgentHuman = false;
+            }
+            if (shiftList[index].GetComponent<CEOmanagerNPC>() != null)
+            {
+                isCEOHuman = true;
+            }
+            else
+            {
+                isCEOHuman = false;
+            }
+            //TO DO: CHECK IF THIS ACTUALLY WORKS WITHOUT USING THE OTHER CONDITIONS
+            if (index != 0)
+            {
+                playerSprite.sprite = shiftList[index].GetComponent<ShiftOption>().originalSprite;
+                shiftedTag = shiftList[index].tag;
+                shiftNumber = index;
+            }
+            else
+            {
+                playerSprite.sprite = shiftList[index].GetComponent<SpriteRenderer>().sprite;
+                shiftedTag = shiftList[index].tag;
+                shiftNumber = index;
+            }
         }
     }
     public void OnTriggerEnter2D(Collider2D collision)
@@ -248,16 +284,28 @@ public class PlayerController : MonoBehaviour
             transform.localScale = transform.localScale - new Vector3(0.01f, 0.01f, 0);
             moveS*=1.1f;
         }
-        transform.position = secondVentPosition;
-        transform.localScale = new Vector3(1, 1, 1);
-        ShapeShift(0);
-        System.Array.Resize(ref shiftList, 1);
-        moveAction.Enable();
+        if(!afterfirstvent)
+        {
+            transform.position = secondVentPosition;
+            transform.localScale = new Vector3(1, 1, 1);
+            ShapeShift(0);
+            System.Array.Resize(ref shiftList, 1);
+            moveAction.Enable();
+            afterfirstvent = true;
+        }
+        else
+        {
+            GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0);
+            ShapeShift(0);
+            System.Array.Resize(ref shiftList, 1);
+        }
         isVenting = false;
     }
+    public bool afterfirstvent = false;
     public void DeathSequence()
     {
         moveAction.Disable();
+        ShapeShift(0);
         foreach (InputAction shapeshiftAction in shapeshiftActions)
         {
             shapeshiftAction.Disable();

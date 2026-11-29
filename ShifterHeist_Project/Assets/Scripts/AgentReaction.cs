@@ -12,6 +12,7 @@ public class AgentReaction : MonoBehaviour
     private PlayerController playerController;
     public float shifterNoticeDelay, humanNoticeDelay, objectNoticeDelay;
     private Coroutine noticingShifter, noticingObject, noticingHuman;
+    private Vector3 originalPosition;
     void Start()
     {
         topbound = GetComponent<Human_Reaction>().topbound;
@@ -27,13 +28,15 @@ public class AgentReaction : MonoBehaviour
         agentAnimator.SetBool("noticed", false);
         playerController = player.GetComponent<PlayerController>();
         objectNoticePending = false;
-        
+        originalPosition = transform.position;
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        Vector3 position = transform.position;
+        position.z = 0f;
+        transform.position = position;
         //if (agentAlive)
         //{
         Vector3 playerPos = player.transform.position;
@@ -95,21 +98,34 @@ public class AgentReaction : MonoBehaviour
         if (runtowardsShifter&&!GetComponent<Human_Reaction>().noticedShifter&&GetComponent<Human_Reaction>().suspectsShifter)
         {
             targetHuman = true;
-            
+            targetplayer = false;
         }
-        else if (runtowardsShifter)
+        else if (targetplayer&&runtowardsShifter)
         {
-            GetComponent<PathFindPlayer>().target = player;
+            GetComponent<PathFindPlayer>().target = player.transform.position;
+            GetComponent<Human_Reaction>().topbound = 1;
+            GetComponent<Human_Reaction>().bottombound = -1;
+            GetComponent<Human_Reaction>().rightbound = 1;
+            GetComponent<Human_Reaction>().leftbound = -1;
+            topbound = 1;
+            bottombound = -1;
+            rightbound = 1;
+            leftbound = -1;
         }
         if(targetHuman == true)
         {
-            GetComponent<PathFindPlayer>().target = humanReported;
+            GetComponent<PathFindPlayer>().target = humanReported.transform.position;
+        }
+        if(transform.position == originalPosition)
+        {
+            runtowardsShifter = false;
         }
         
         
         //}
         
     }
+    public bool targetplayer = true;
     public IEnumerator TimeUntilNoticedS(float seconds)
         {
             yield return new WaitForSeconds(seconds);
@@ -175,7 +191,10 @@ public IEnumerator TimeUntilNoticedObject(float seconds)
     {
         if (collision.gameObject.CompareTag("Human"))
         {
+            
             targetHuman = false;
+            targetplayer = false;
+            GetComponent<PathFindPlayer>().target = originalPosition;
         }
     }
 

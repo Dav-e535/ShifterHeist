@@ -3,6 +3,7 @@ using UnityEngine;
 public class Usable : MonoBehaviour
 {
     public string inCodeTag;
+    public bool destroy;
     private GameManager gm;
     void Start()
     {
@@ -19,7 +20,11 @@ public class Usable : MonoBehaviour
         if (gameObject.CompareTag("Item"))
         {
             gm.ActivateProgressPoint(gameObject);
-            Destroy(gameObject);
+            if (destroy)
+            {
+                Destroy(gameObject);
+            }
+            
         }
     }
 }

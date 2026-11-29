@@ -1,4 +1,5 @@
 using System.Collections;
+using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -11,7 +12,7 @@ public class Human_Reaction : MonoBehaviour
     public GameObject myAgent;
     public bool suspectsShifter = false, noticedShifter=false, stopchecking=false, cannoticeshifter = false;
     public float topbound = 0.5f, bottombound = -0.5f, leftbound = -0.5f, rightbound = 0.5f, speed = 0.5f;
-    public bool alive=true;
+    public bool alive=true, hasSetTarget = false;
     public float startNoticeDelay, shifterNoticeDelay, humanNoticeDelay, objectNoticeDelay;
     public Vector3 playerPos;
     private Coroutine noticingHuman;
@@ -19,6 +20,7 @@ public class Human_Reaction : MonoBehaviour
     private Coroutine canNoticeCoroutine;
     void Start()
     {
+        originalSpeed = speed;
         cannoticeshifter = false;
         alive = true;
         player = GameObject.Find("Player");
@@ -99,10 +101,12 @@ public class Human_Reaction : MonoBehaviour
         if (noticedShifter&&alive)
         {
             transform.Translate((transform.position-player.transform.position).normalized*Time.deltaTime*speed);
-            if (myAgent != null)
+            if (myAgent != null&&hasSetTarget == false)
             {
                 myAgent.GetComponent<AgentReaction>().runtowardsShifter = true;
+                myAgent.GetComponent<AgentReaction>().targetplayer = true;
                 myAgent.GetComponent<AgentReaction>().humanReported = gameObject;
+                hasSetTarget = true;
             }
             
             
@@ -143,7 +147,14 @@ public class Human_Reaction : MonoBehaviour
         {
             suspectsShifter = false;
         }
-        
+        if (alive)
+        {
+            transform.rotation = new Quaternion(0,0,0,90);
+        }
+        if (noticedShifter && GetComponent<FollowTrack>() != null)
+        {
+            Destroy(GetComponent<FollowTrack>());
+        }
         
     }
     public IEnumerator NoticingHuman(float seconds, Vector3 playerPos)
@@ -201,5 +212,25 @@ public class Human_Reaction : MonoBehaviour
         yield return new WaitForSeconds(startNoticeDelay);
         cannoticeshifter = true;
         canNoticeCoroutine = null;
+    }
+    private float originalSpeed;
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Human")
+        {
+            noticedShifter = false;
+            suspectsShifter = false;
+        }
+        
+        
+        speed = originalSpeed/3f;
+        
+    }
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        
+        
+        speed = originalSpeed;
+        
     }
 }

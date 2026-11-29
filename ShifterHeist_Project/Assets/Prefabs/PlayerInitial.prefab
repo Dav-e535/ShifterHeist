@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 9146707214805314862}
   - component: {fileID: 1097063293857548863}
   - component: {fileID: 6169246018067384145}
+  - component: {fileID: 2979016176517768136}
   m_Layer: 0
   m_Name: PlayerInitial
   m_TagString: Shifter
@@ -125,7 +126,11 @@ MonoBehaviour:
   shiftedTag: Shifter
   shiftNumber: 0
   alive: 1
-  turnsBack: 1
+  canUse: 0
+  safe: 0
+  canTurnBack: 1
+  canTurnOnServer: 0
+  isAgentHuman: 0
   animator: {fileID: 0}
   attack:
     m_Name: Attack
@@ -147,5 +152,31 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
+  use:
+    m_Name: Use
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 0cb676ab-40ec-420a-a9c2-30d97f8c8626
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
   atkcooldown: 1
+  ShiftCoolDown: 0
   secondVentPosition: {x: 0, y: 0, z: 0}
+  usableObject: {fileID: 0}
+--- !u!114 &2979016176517768136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848315847569166657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21d4a40fbc47b14fa09cea68d470854, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftOption
+  playerController: {fileID: 0}
+  originalSprite: {fileID: 0}
