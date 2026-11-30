@@ -18,8 +18,13 @@ public class Human_Reaction : MonoBehaviour
     private Coroutine noticingHuman;
     private Coroutine noticingObject;
     private Coroutine canNoticeCoroutine;
+    public Animator animator;
     void Start()
     {
+        if (GetComponent<AgentReaction>() == null)
+        {
+            animator = GetComponent<Animator>();
+        }
         originalSpeed = speed;
         cannoticeshifter = false;
         alive = true;
@@ -30,11 +35,12 @@ public class Human_Reaction : MonoBehaviour
     void Update()
     {
         playerPos = player.transform.position;
-        if(playerPos.x > gameObject.transform.position.x + -0.5 && playerPos.x < gameObject.transform.position.x + 0.5 && playerPos.y > gameObject.transform.position.y + -0.5 && playerPos.y < gameObject.transform.position.y + 0.5)
+        if(alive&&playerPos.x > gameObject.transform.position.x + -0.5 && playerPos.x < gameObject.transform.position.x + 0.5 && playerPos.y > gameObject.transform.position.y + -0.5 && playerPos.y < gameObject.transform.position.y + 0.5)
         {
             if (playerController.attack.triggered)
             {
                 alive = false;
+                playerController.audioPlayer.PlayOneShot(playerController.kill);
                 transform.rotation = new Quaternion(0,0,90,90);
             }
         }
@@ -154,6 +160,36 @@ public class Human_Reaction : MonoBehaviour
         if (noticedShifter && GetComponent<FollowTrack>() != null)
         {
             Destroy(GetComponent<FollowTrack>());
+        }
+        if (alive && noticedShifter&&animator!=null)
+        {
+            animator.SetBool("noticed", true);
+        }
+        else
+        {
+            animator.SetBool("noticed", false);
+        }
+        if (noticedShifter&&alive)
+        {
+            if (player.transform.position.x > transform.position.x)
+            {
+                GetComponent<SpriteRenderer>().flipX = true;
+            }
+            else
+            {
+                GetComponent<SpriteRenderer>().flipX = false;
+            }
+        }
+        if (suspectsShifter&&alive&&!noticedShifter)
+        {
+            if (player.transform.position.x > transform.position.x)
+            {
+                GetComponent<SpriteRenderer>().flipX = false;
+            }
+            else
+            {
+                GetComponent<SpriteRenderer>().flipX = true;
+            }
         }
         
     }

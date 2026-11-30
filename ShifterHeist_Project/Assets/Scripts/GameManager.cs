@@ -4,21 +4,22 @@ using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
     public bool keycardGet = false, serverPuzzleSolved = false, papersget = false, printedpapers = false, papersOnTable=false;
-    public GameObject firstDoor, seconddoor, managerdoor, screen, player, managerCEO, finalDoor, keypadDoor;
+    public GameObject firstDoor, seconddoor, managerdoor, screen, player, managerCEO, finalDoor, keypadDoor, note;
     public GameObject[] servers; 
     public GameObject[] buttons; 
+    public GameObject[] shiftbuttons; 
     public float[] buttonOrder;
     public int serverorder = 0, buttonnumber = 0;
     public int[] theOrder;
     public bool everythingCorrectServer, everythingCorrectKeypad;
-    public bool showKeypad;
+    public bool showKeypad, showNote;
     public Sprite screenEmpty, screenLocked, screenUnlocked;
     void Start()
     {
         everythingCorrectServer = true;
         player = GameObject.Find("Player");
     }
-
+    public bool showShiftOptions = false;
     // Update is called once per frame
     void Update()
     {
@@ -45,6 +46,27 @@ public class GameManager : MonoBehaviour
         if(papersOnTable == true)
         {
             managerCEO.GetComponent<CEOmanagerNPC>().completedTask=true;
+        }
+        if (player.GetComponent<PlayerController>().shiftInput.triggered)
+        {
+            if (!showShiftOptions)
+            {
+                showShiftOptions = true;
+                
+                foreach(GameObject button in shiftbuttons)
+                {
+                    button.SetActive(true);
+                }
+            }
+            else 
+            {
+                showShiftOptions = false;
+                
+                foreach(GameObject button in shiftbuttons)
+                {
+                    button.SetActive(false);
+                }
+            }
         }
     }
     public void ActivateProgressPoint(GameObject gObject)
@@ -81,9 +103,27 @@ public class GameManager : MonoBehaviour
                 {
                     button.SetActive(false);
                 }
+                buttonnumber = 0;
+                everythingCorrectKeypad = true;
+
             }
             
             
+        }
+        if(gObject.GetComponent<Usable>().inCodeTag == "Note")
+        {
+            if (!showNote)
+            {
+                showNote = true;
+                player.GetComponent<PlayerController>().moveAction.Disable();
+                note.SetActive(true);
+            }
+            else 
+            {
+                showNote = false;
+                player.GetComponent<PlayerController>().moveAction.Enable();
+                note.SetActive(false);
+            }
         }
     }
     public void ServerActivated(GameObject serv)

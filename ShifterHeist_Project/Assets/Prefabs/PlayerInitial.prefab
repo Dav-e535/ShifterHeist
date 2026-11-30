@@ -116,6 +116,18 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
+  Smoke: {fileID: 0}
+  emptySlotSprite: {fileID: 0}
+  shiftInput:
+    m_Name: Shift Input
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 74dae97b-6066-4f81-bad5-b522f5454161
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
   moveSpeed: 5
   moveInput: {x: 0, y: 0}
   playerRb: {fileID: 0}
@@ -131,6 +143,7 @@ MonoBehaviour:
   canTurnBack: 1
   canTurnOnServer: 0
   isAgentHuman: 0
+  isCEOHuman: 0
   animator: {fileID: 0}
   attack:
     m_Name: Attack
@@ -165,7 +178,12 @@ MonoBehaviour:
   atkcooldown: 1
   ShiftCoolDown: 0
   secondVentPosition: {x: 0, y: 0, z: 0}
+  kill: {fileID: 0}
+  shift: {fileID: 0}
+  audioPlayer: {fileID: 0}
   usableObject: {fileID: 0}
+  canPutPapers: 1
+  afterfirstvent: 0
 --- !u!114 &2979016176517768136
 MonoBehaviour:
   m_ObjectHideFlags: 0

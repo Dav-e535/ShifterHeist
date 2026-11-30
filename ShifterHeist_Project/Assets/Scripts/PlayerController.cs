@@ -5,11 +5,16 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using DentedPixel;
 
 public class PlayerController : MonoBehaviour
 {
 
     public InputAction moveAction;
+    public GameObject Smoke, bar;
+    public Sprite emptySlotSprite;
+    public InputAction shiftInput;
     public float moveSpeed = 5f;
     public Vector2 moveInput;
     public Rigidbody2D playerRb;
@@ -29,10 +34,18 @@ public class PlayerController : MonoBehaviour
     private bool isVenting= false;
     private Coroutine maxShiftCoroutine;
     private Coroutine shiftCooldownCoroutine;
-    
+    public AudioClip kill, shift;
+    public AudioSource audioPlayer;
+    private float timerFullWidth;
     void Start()
     {
+        if (timer != null)
+{
+    timerFullWidth = timer.GetComponent<Image>().rectTransform.sizeDelta.x;
+}
+        shiftInput.Enable();
         moveAction.Enable();
+        audioPlayer = GetComponent<AudioSource>();
         playerRb = GetComponent<Rigidbody2D>();
         playerSprite = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
@@ -49,6 +62,13 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        AudioSource cameraTheme = GameObject.Find("Main Camera").GetComponent<AudioSource>();
+        UnityEngine.UI.Image image = GameObject.Find("GameManager").GetComponent<GameManager>().shiftbuttons[0].transform.GetChild(0).GetComponent<Image>();
+        image.sprite = shiftList[0].GetComponent<SpriteRenderer>().sprite;
+        if (!alive&&cameraTheme.pitch>0)
+        {
+            cameraTheme.pitch -=0.1f*Time.deltaTime;
+        }
         if (restart.triggered)
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -114,14 +134,47 @@ public class PlayerController : MonoBehaviour
     {
         Instantiate(shiftOptionUI, shiftOption.transform.position, shiftOptionUI.transform.rotation,shiftOption.transform);
     }
-    public IEnumerator MaxShiftTime(float seconds)
+    public GameObject timer;
+    private void RestoreTimerWidth()
+{
+    if (timer == null)
     {
-        yield return new WaitForSeconds(seconds);
-        maxShiftCoroutine = null;
-        ShapeShift(0);
-        canTurnBack = false;
-        shiftCooldownCoroutine = StartCoroutine(ShiftCooldown(15f));
+        return;
     }
+
+    RectTransform timerRect = timer.GetComponent<Image>().rectTransform;
+    Vector2 size = timerRect.sizeDelta;
+    size.x = timerFullWidth;
+    timerRect.sizeDelta = size;
+}
+    public IEnumerator MaxShiftTime(float seconds)
+{
+    Image timerImage = timer.GetComponent<Image>();
+    RectTransform timerRect = timerImage.rectTransform;
+    float startingWidth = timerRect.sizeDelta.x;
+    float elapsed = 0f;
+
+while (elapsed < seconds)
+{
+    elapsed += Time.deltaTime;
+
+    float progress = Mathf.Clamp01(elapsed / seconds);
+    Vector2 size = timerRect.sizeDelta;
+    size.x = Mathf.Lerp(timerFullWidth, 0f, progress);
+    timerRect.sizeDelta = size;
+
+    yield return null;
+}
+
+    Vector2 finalSize = timerRect.sizeDelta;
+    finalSize.x = 0f;
+    timerRect.sizeDelta = finalSize;
+
+    maxShiftCoroutine = null;
+    ShapeShift(0);
+    canTurnBack = false;
+    shiftCooldownCoroutine = StartCoroutine(ShiftCooldown(15f));
+}
     public IEnumerator ShiftCooldown(float seconds)
     {
         yield return new WaitForSeconds(seconds);
@@ -146,26 +199,32 @@ public class PlayerController : MonoBehaviour
     }
     public void ShapeShift(int index)
     {
-        if(shiftList[index]!=null||index<shiftList.Length){
-        if(index != 0&&shiftNumber==0)
-        {
-            animator.enabled = false;
-            if (maxShiftCoroutine != null)
-            {
-                StopCoroutine(maxShiftCoroutine);
-                maxShiftCoroutine = null;
-            }
-            maxShiftCoroutine = StartCoroutine(MaxShiftTime(30f));
-        }
-        else if (index == 0)
-        {
-            animator.enabled = true;
-            if (maxShiftCoroutine != null)
-            {
-                StopCoroutine(maxShiftCoroutine);
-                maxShiftCoroutine = null;
-            }
-        }
+        
+        if(index<shiftList.Length&&index!=shiftNumber){
+            audioPlayer.PlayOneShot(shift,0.7f);
+            Instantiate(Smoke, transform.position, Smoke.transform.rotation);
+        if (index != 0 && shiftNumber == 0)
+{
+    RestoreTimerWidth();
+
+    animator.enabled = false;
+    if (maxShiftCoroutine != null)
+    {
+        StopCoroutine(maxShiftCoroutine);
+        maxShiftCoroutine = null;
+    }
+    maxShiftCoroutine = StartCoroutine(MaxShiftTime(30f));
+}
+else if (index == 0)
+{
+    animator.enabled = true;
+    if (maxShiftCoroutine != null)
+    {
+        StopCoroutine(maxShiftCoroutine);
+        maxShiftCoroutine = null;
+    }
+    RestoreTimerWidth();
+}
             if (shiftList[index].GetComponent<AgentReaction>() != null)
             {
                 isAgentHuman = true;
@@ -196,6 +255,11 @@ public class PlayerController : MonoBehaviour
                 shiftNumber = index;
             }
         }
+        else if (index >= shiftList.Length)
+        {
+            UnityEngine.UI.Image image = GameObject.Find("GameManager").GetComponent<GameManager>().shiftbuttons[shiftList.Length].transform.GetChild(0).GetComponent<Image>();
+            image.sprite = emptySlotSprite;
+        }
     }
     public void OnTriggerEnter2D(Collider2D collision)
     {
@@ -207,6 +271,10 @@ public class PlayerController : MonoBehaviour
         {
             canUse = true;
             usableObject = collision.gameObject;
+            Color useColor = usableObject.GetComponent<SpriteRenderer>().color;
+            useColor.b-=0.03f;
+            useColor.g-=0.03f;
+            useColor.r-=0.03f;
         }
         if (collision.CompareTag("Door"))
         {
@@ -240,6 +308,10 @@ public class PlayerController : MonoBehaviour
         {
             canUse = false;
             usableObject = null;
+            Color useColor = usableObject.GetComponent<SpriteRenderer>().color;
+            useColor.b+=0.03f;
+            useColor.g+=0.03f;
+            useColor.r+=0.03f;
         }
         if (collision.CompareTag("DarkSpot"))
         {
@@ -315,4 +387,5 @@ public class PlayerController : MonoBehaviour
         attack.Disable();
         restart.Enable();
     }
+    
 }
