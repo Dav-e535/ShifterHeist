@@ -274,6 +274,7 @@ public class PlayerController : MonoBehaviour
     }
     public IEnumerator VentAnimation2(float seconds, Vector3 ventPosition)
     {
+        
         moveAction.Disable();
         yield return new WaitForSeconds(seconds);
         float moveS = moveSpeed;
@@ -292,6 +293,7 @@ public class PlayerController : MonoBehaviour
             System.Array.Resize(ref shiftList, 1);
             moveAction.Enable();
             afterfirstvent = true;
+            
         }
         else
         {
