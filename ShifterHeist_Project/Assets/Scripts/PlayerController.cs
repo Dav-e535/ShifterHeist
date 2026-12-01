@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class PlayerController : MonoBehaviour
 {
 
+public InputAction exit;
     public InputAction moveAction;
     public GameObject Smoke, bar;
     public Sprite emptySlotSprite;
@@ -54,12 +55,16 @@ public class PlayerController : MonoBehaviour
         attack.Enable();
         restart.Disable();
         use.Enable();
-
+        exit.Enable();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (exit.triggered)
+        {
+            Application.Quit();
+        }
         AudioSource cameraTheme = GameObject.Find("Main Camera").GetComponent<AudioSource>();
         UnityEngine.UI.Image image = GameObject.Find("GameManager").GetComponent<GameManager>().shiftbuttons[0].transform.GetChild(0).GetComponent<Image>();
         image.sprite = shiftList[0].GetComponent<SpriteRenderer>().sprite;

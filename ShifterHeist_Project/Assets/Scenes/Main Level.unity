@@ -71581,6 +71581,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b913b2ff8de2d245a6f9fc780e39056, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  exit:
+    m_Name: Exit
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 660afdcc-a80e-4359-871e-9203fe239cf1
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 8795e7f5-7376-4a5d-a386-58fa41672d30
+      m_Path: <Keyboard>/escape
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Exit
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
   moveAction:
     m_Name: Move
     m_Type: 0
