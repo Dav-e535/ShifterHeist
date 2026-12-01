@@ -6,12 +6,17 @@ public class FollowTrack : MonoBehaviour
     public Vector3[] direction;
     private Human_Reaction humanReaction;
     public float speed;
+    private Animator animator;
     public bool repeats = false, waitsEveryTurn = false;
     public float repeatWait;
+    public bool iswalking;
     void Start()
     {
         humanReaction = gameObject.GetComponent<Human_Reaction>();
-        
+        if (GetComponent<Animator>() != null)
+        {
+            animator = GetComponent<Animator>();
+        }
         StartCoroutine(GoTowards(direction));
         
     }
@@ -23,10 +28,11 @@ public class FollowTrack : MonoBehaviour
     }
     IEnumerator GoTowards(Vector3[] direction)
     {
+        iswalking = true;
         int way = 1;
         for(int i = 0; i != direction.Length+1; i+=way)
         {
-            
+            animator.SetBool("walk",true);
             if (i == 0||waitsEveryTurn)
             {
                 yield return new WaitForSeconds(repeatWait);
@@ -126,6 +132,9 @@ public class FollowTrack : MonoBehaviour
                 }
             }
         }
+        animator.SetBool("walk",false);
+        iswalking = false;
+        animator.SetBool("walk",false);
     }
 
 }

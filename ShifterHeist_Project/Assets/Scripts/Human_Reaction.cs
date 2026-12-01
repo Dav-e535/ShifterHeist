@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class Human_Reaction : MonoBehaviour
 {
+    public bool chair;
     public GameObject suspiciousIcon;
     public GameObject noticedIcon;
     public GameObject player;
@@ -21,7 +22,7 @@ public class Human_Reaction : MonoBehaviour
     public Animator animator;
     void Start()
     {
-        if (GetComponent<AgentReaction>() == null)
+        if (GetComponent<AgentReaction>() == null&& GetComponent<Animator>() != null&&GetComponent<CEOmanagerNPC>() == null)
         {
             animator = GetComponent<Animator>();
         }
@@ -161,15 +162,26 @@ public class Human_Reaction : MonoBehaviour
         {
             Destroy(GetComponent<FollowTrack>());
         }
-        if (alive && noticedShifter&&animator!=null)
+        if (alive && noticedShifter&&animator!=null&&animator!=null)
         {
-            animator.SetBool("noticed", true);
+            animator.SetBool("walk", true);
         }
-        else
+        else if(animator!=null)
         {
-            animator.SetBool("noticed", false);
+            if (GetComponent<FollowTrack>() != null)
+            {
+                if(GetComponent<FollowTrack>().iswalking == false)
+                {
+                    animator.SetBool("walk", false);
+                }
+            }
+            else
+            {
+                animator.SetBool("walk", false);
+            }
+            
         }
-        if (noticedShifter&&alive)
+        if (noticedShifter&&alive&&!chair)
         {
             if (player.transform.position.x > transform.position.x)
             {
@@ -180,7 +192,7 @@ public class Human_Reaction : MonoBehaviour
                 GetComponent<SpriteRenderer>().flipX = false;
             }
         }
-        if (suspectsShifter&&alive&&!noticedShifter)
+        if (suspectsShifter&&alive&&!noticedShifter&&!chair)
         {
             if (player.transform.position.x > transform.position.x)
             {

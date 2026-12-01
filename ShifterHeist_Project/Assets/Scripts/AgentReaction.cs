@@ -4,6 +4,8 @@ using UnityEngine;
 public class AgentReaction : MonoBehaviour
 {
     public Animator agentAnimator;
+    public AudioSource audioSource;
+    public AudioClip gunshot;
     public bool noticedShifter = false, objectNoticePending = false, agentAlive, targetHuman = false;
     public float topbound = 0.5f, bottombound = -0.5f, leftbound = -0.5f, rightbound = 0.5f;
     private GameObject player;
@@ -15,6 +17,7 @@ public class AgentReaction : MonoBehaviour
     private Vector3 originalPosition;
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         topbound = GetComponent<Human_Reaction>().topbound;
         leftbound = GetComponent<Human_Reaction>().leftbound;
         bottombound = GetComponent<Human_Reaction>().bottombound;
@@ -103,14 +106,14 @@ public class AgentReaction : MonoBehaviour
         else if (targetplayer&&runtowardsShifter)
         {
             GetComponent<PathFindPlayer>().target = player.transform.position;
-            GetComponent<Human_Reaction>().topbound = 1;
-            GetComponent<Human_Reaction>().bottombound = -1;
-            GetComponent<Human_Reaction>().rightbound = 1;
-            GetComponent<Human_Reaction>().leftbound = -1;
-            topbound = 1;
-            bottombound = -1;
-            rightbound = 1;
-            leftbound = -1;
+            GetComponent<Human_Reaction>().topbound = 0.5f;
+            GetComponent<Human_Reaction>().bottombound = -0.5f;
+            GetComponent<Human_Reaction>().rightbound = 0.5f;
+            GetComponent<Human_Reaction>().leftbound = -0.5f;
+            topbound = 0.5f;
+            bottombound = -0.5f;
+            rightbound = 0.5f;
+            leftbound = -0.5f;
         }
         if(targetHuman == true)
         {
@@ -178,8 +181,10 @@ public IEnumerator TimeUntilNoticedObject(float seconds)
         }
         public IEnumerator WhileNoticed(float seconds)
         {
+            audioSource.PlayOneShot(gunshot,0.5f);
             yield return new WaitForSeconds(0.05f);
             player.GetComponent<PlayerController>().alive = false;
+            audioSource.PlayOneShot(gunshot,0.5f);
             yield return new WaitForSeconds(seconds);
             agentAnimator.SetBool("noticed", false);
             if(playerController.shiftedTag == "Object")

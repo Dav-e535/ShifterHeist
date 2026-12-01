@@ -4,12 +4,14 @@ using UnityEngine;
 public class CEOmanagerNPC : MonoBehaviour
 {
     private Human_Reaction humanReaction;
+    public Animator animator;
     public GameObject popupMessage;
     public bool noticed=false, stopsEverything = false, completedTask = false;
     public float animationLength = 0.5f;
     private Coroutine acknowlegeAnimation;
     void Start()
     {
+        animator = GetComponent<Animator>();
         humanReaction = GetComponent<Human_Reaction>();
     }
 
@@ -33,9 +35,9 @@ public class CEOmanagerNPC : MonoBehaviour
     }
     public IEnumerator TaskcompleteAnimation(float seconds)
     {
+        animator.SetBool("done",true);
         yield return new WaitForSeconds(seconds);
         gameObject.AddComponent<ShiftOption>();
-        GetComponent<ShiftOption>().originalSprite = GetComponent<SpriteRenderer>().sprite;
         GetComponent<ShiftOption>().AddToList();
     }
 }

@@ -109,10 +109,11 @@ public class PlayerController : MonoBehaviour
                 ShapeShift(index);
             }
         }
-        if (alive != true)
-        {
-            DeathSequence();
-        }
+        if (!alive && !deathSequenceStarted)
+{
+    deathSequenceStarted = true;
+    DeathSequence();
+}
         if (canUse && use.triggered&&usableObject!=null)
         {
             if(usableObject.name == "CountertopPapers"&&canPutPapers&&GameObject.Find("GameManager").GetComponent<GameManager>().printedpapers)
@@ -128,6 +129,7 @@ public class PlayerController : MonoBehaviour
         }
 
     }
+    private bool deathSequenceStarted;
     public GameObject usableObject;
     public bool canPutPapers = true;
     public void ShiftOptionUI(GameObject shiftOption)
@@ -176,11 +178,32 @@ while (elapsed < seconds)
     shiftCooldownCoroutine = StartCoroutine(ShiftCooldown(15f));
 }
     public IEnumerator ShiftCooldown(float seconds)
+{
+    RectTransform timerRect = timer.GetComponent<Image>().rectTransform;
+    Vector2 size = timerRect.sizeDelta;
+    size.x = 0f;
+    timerRect.sizeDelta = size;
+
+    float elapsed = 0f;
+
+    while (elapsed < seconds)
     {
-        yield return new WaitForSeconds(seconds);
-        shiftCooldownCoroutine = null;
-        canTurnBack = true;
+        elapsed += Time.deltaTime;
+
+        size = timerRect.sizeDelta;
+        size.x = Mathf.Lerp(0f, timerFullWidth, Mathf.Clamp01(elapsed / seconds));
+        timerRect.sizeDelta = size;
+
+        yield return null;
     }
+
+    size = timerRect.sizeDelta;
+    size.x = timerFullWidth;
+    timerRect.sizeDelta = size;
+
+    shiftCooldownCoroutine = null;
+    canTurnBack = true;
+}
     public IEnumerator Attackperiod(float seconds)
     {
         yield return new WaitForSeconds(0.01f);
@@ -267,15 +290,17 @@ else if (index == 0)
         {
             canEnterVent = true;
         }
-        if (collision.CompareTag("Item"))
-        {
-            canUse = true;
-            usableObject = collision.gameObject;
-            Color useColor = usableObject.GetComponent<SpriteRenderer>().color;
-            useColor.b-=0.03f;
-            useColor.g-=0.03f;
-            useColor.r-=0.03f;
-        }
+        if (collision.TryGetComponent<SpriteRenderer>(out SpriteRenderer renderer))
+{
+    canUse = true;
+    usableObject = collision.gameObject;
+    renderer.color = new Color(
+        renderer.color.r - 0.03f,
+        renderer.color.g - 0.03f,
+        renderer.color.b - 0.03f,
+        renderer.color.a
+    );
+}
         if (collision.CompareTag("Door"))
         {
             collision.gameObject.GetComponent<DoorScript>().OpenDoor();
@@ -305,14 +330,21 @@ else if (index == 0)
             
         }
         if (collision.CompareTag("Item"))
-        {
-            canUse = false;
-            usableObject = null;
-            Color useColor = usableObject.GetComponent<SpriteRenderer>().color;
-            useColor.b+=0.03f;
-            useColor.g+=0.03f;
-            useColor.r+=0.03f;
-        }
+{
+    canUse = false;
+
+    if (collision.TryGetComponent<SpriteRenderer>(out SpriteRenderer renderer))
+    {
+        renderer.color = new Color(
+            renderer.color.r + 0.03f,
+            renderer.color.g + 0.03f,
+            renderer.color.b + 0.03f,
+            renderer.color.a
+        );
+    }
+
+    usableObject = null;
+}
         if (collision.CompareTag("DarkSpot"))
         {
             StartCoroutine(collision.GetComponent<DarkSpot>().FadeIn());
@@ -369,8 +401,10 @@ else if (index == 0)
         }
         else
         {
+            StartCoroutine(GameObject.Find("GameManager").GetComponent<GameManager>().EndScreen());
             GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0);
             ShapeShift(0);
+            restart.Enable();
             System.Array.Resize(ref shiftList, 1);
         }
         isVenting = false;
@@ -380,12 +414,14 @@ else if (index == 0)
     {
         moveAction.Disable();
         ShapeShift(0);
+        animator.SetBool("dead",true);
         foreach (InputAction shapeshiftAction in shapeshiftActions)
         {
             shapeshiftAction.Disable();
         }
         attack.Disable();
         restart.Enable();
+        StartCoroutine(GameObject.Find("GameManager").GetComponent<GameManager>().DeathScreen());
     }
     
 }
