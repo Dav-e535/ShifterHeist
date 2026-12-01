@@ -1,12 +1,10 @@
  using System.Collections;
 using Unity.VisualScripting;
-using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using DentedPixel;
 
 public class PlayerController : MonoBehaviour
 {

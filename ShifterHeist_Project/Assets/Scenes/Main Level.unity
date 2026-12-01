@@ -23644,22 +23644,6 @@ PrefabInstance:
       propertyPath: startNoticeDelay
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: gunshot
-      value: 
-      objectReference: {fileID: 8300000, guid: f9037eb0a77e3394fb6a1976935f43e3, type: 3}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: topbound
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: rightbound
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: objectNoticeDelay
-      value: 0.1
-      objectReference: {fileID: 0}
     - target: {fileID: 3011146493243499668, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.7
@@ -23710,6 +23694,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4247633568114594370, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
+    - {fileID: 6846483315633838845, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -24935,22 +24920,6 @@ PrefabInstance:
       propertyPath: rightbound
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: gunshot
-      value: 
-      objectReference: {fileID: 8300000, guid: f9037eb0a77e3394fb6a1976935f43e3, type: 3}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: rightbound
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: objectNoticeDelay
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: shifterNoticeDelay
-      value: 0.1
-      objectReference: {fileID: 0}
     - target: {fileID: 3011146493243499668, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.776
@@ -24997,6 +24966,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4247633568114594370, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
+    - {fileID: 6846483315633838845, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -37488,18 +37458,6 @@ PrefabInstance:
       propertyPath: humanNoticeDelay
       value: 20
       objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: gunshot
-      value: 
-      objectReference: {fileID: 8300000, guid: f9037eb0a77e3394fb6a1976935f43e3, type: 3}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: rightbound
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: objectNoticeDelay
-      value: 0.1
-      objectReference: {fileID: 0}
     - target: {fileID: 3011146493243499668, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.591
@@ -37546,6 +37504,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4247633568114594370, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
+    - {fileID: 6846483315633838845, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -75341,22 +75300,6 @@ PrefabInstance:
       propertyPath: startNoticeDelay
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: gunshot
-      value: 
-      objectReference: {fileID: 8300000, guid: f9037eb0a77e3394fb6a1976935f43e3, type: 3}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: topbound
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: rightbound
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: objectNoticeDelay
-      value: 0.1
-      objectReference: {fileID: 0}
     - target: {fileID: 3011146493243499668, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14.89
@@ -75407,6 +75350,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4247633568114594370, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
+    - {fileID: 6846483315633838845, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -75718,18 +75662,6 @@ PrefabInstance:
       propertyPath: humanNoticeDelay
       value: 20
       objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: gunshot
-      value: 
-      objectReference: {fileID: 8300000, guid: f9037eb0a77e3394fb6a1976935f43e3, type: 3}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: rightbound
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1504126359553463909, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
-      propertyPath: objectNoticeDelay
-      value: 0.1
-      objectReference: {fileID: 0}
     - target: {fileID: 3011146493243499668, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.882
@@ -75780,6 +75712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4247633568114594370, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
+    - {fileID: 6846483315633838845, guid: 2259b69bf1ea5f149959214278304ea2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7947452892676292685}
   - component: {fileID: 71529278914543236}
   - component: {fileID: 4247633568114594370}
+  - component: {fileID: 6846483315633838845}
   m_Layer: 0
   m_Name: agent_01
   m_TagString: Untagged
@@ -132,16 +133,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AgentReaction
   agentAnimator: {fileID: 0}
+  audioSource: {fileID: 0}
+  gunshot: {fileID: 8300000, guid: f9037eb0a77e3394fb6a1976935f43e3, type: 3}
   noticedShifter: 0
   objectNoticePending: 0
   agentAlive: 0
+  targetHuman: 0
   topbound: 1
   bottombound: -1
   leftbound: -1
   rightbound: 1
+  humanReported: {fileID: 0}
+  runtowardsShifter: 0
   shifterNoticeDelay: 0.01
   humanNoticeDelay: 1.5
   objectNoticeDelay: 0.2
+  targetplayer: 1
 --- !u!61 &7947452892676292685
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -200,10 +207,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb57803fc1ff98143a544d9310ce25d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Human_Reaction
+  chair: 0
   suspiciousIcon: {fileID: 2781917803441287960, guid: 2a0a8f753b9fbce4c8ceb7a7349616f5, type: 3}
   noticedIcon: {fileID: 2137651458762745283, guid: 2db27902ef2320244bcc43e27d01ec06, type: 3}
   player: {fileID: 0}
   playerController: {fileID: 0}
+  myAgent: {fileID: 0}
   suspectsShifter: 0
   noticedShifter: 0
   stopchecking: 0
@@ -214,10 +223,13 @@ MonoBehaviour:
   rightbound: 1
   speed: 0
   alive: 0
+  hasSetTarget: 0
   startNoticeDelay: 2
   shifterNoticeDelay: 0.01
   humanNoticeDelay: 5
   objectNoticeDelay: 0.5
+  playerPos: {x: 0, y: 0, z: 0}
+  animator: {fileID: 0}
 --- !u!114 &4247633568114594370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236,3 +248,104 @@ MonoBehaviour:
   - {x: 0, y: 5.5, z: 0}
   - {x: -4, y: 0, z: 0}
   speed: 0.7
+  repeats: 0
+  waitsEveryTurn: 0
+  repeatWait: 0
+  iswalking: 0
+--- !u!82 &6846483315633838845
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4148998155620019841}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
